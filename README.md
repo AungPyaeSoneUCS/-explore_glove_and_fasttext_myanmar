@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/NumPy-2.x-4B8BBE?logo=numpy&amp;logoColor=white" alt="NumPy">
   <img src="https://img.shields.io/badge/GloVe-50d-4F46E5" alt="GloVe 50d">
   <img src="https://img.shields.io/badge/FastText-Myanmar-059669" alt="FastText Myanmar">
-  <img src="https://img.shields.io/badge/License-CC0%20%2B%20MIT-64748B" alt="License">
+  <img src="https://img.shields.io/badge/License-MIT%20(free%20for%20use)-22c55e" alt="MIT License - free for use">
 </p>
 
 ---
@@ -50,6 +50,7 @@ Everything is implemented in clean, dependency-light **Python + NumPy**, with se
 ```text
 .
 ├── README.md                       # 👈 You are here (modern design, animated heading)
+├── LICENSE                         # 📜 MIT License (free for use) + third-party notices
 ├── .gitignore                      # Ignores large embedding files & archives
 ├── assets/
 │   └── heading.svg                 # ✨ Animated SVG heading banner
@@ -233,10 +234,22 @@ The repository also includes four Jupyter notebooks from the course assignments 
 
 ---
 
-## 📄 Data Sources & License
+## 📄 License & Data Sources
 
-- **[Stanford GloVe](https://nlp.stanford.edu/projects/glove/)** — *Global Vectors for Word Representation*; released under the **Public Domain Dedication and License (CC0 1.0)**. Mirror: [stanfordnlp/glove on Hugging Face](https://huggingface.co/stanfordnlp/glove).
-- **[facebook/fasttext-my-vectors](https://huggingface.co/facebook/fasttext-my-vectors)** — Myanmar FastText embeddings from Facebook AI Research.
+### Project License — MIT (free for use)
+
+This project is released under the **[MIT License](LICENSE)** — **free for use**, including personal, academic, and commercial use, modification, and redistribution, with only a requirement to keep the copyright/license notice. Provided as-is, without warranty.
+
+### Third-Party Data & Model Licenses
+
+Model/vector files are **not bundled** in this repository; their own licenses apply when downloaded:
+
+| Resource | License |
+| --- | --- |
+| **[Stanford GloVe](https://nlp.stanford.edu/projects/glove/)** (`glove.6B.50d.txt`) · [HF mirror](https://huggingface.co/stanfordnlp/glove) | **Public Domain Dedication and License (CC0 1.0)** — free for any use |
+| **[facebook/fasttext-my-vectors](https://huggingface.co/facebook/fasttext-my-vectors)** (`model.bin`) | **CC BY-SA 3.0** (attribution + share-alike) — Facebook AI Research |
+
+See [`LICENSE`](LICENSE) for the full MIT text and third-party notices.
 
 ---
 
