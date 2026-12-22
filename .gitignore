@@ -1,0 +1,13 @@
+# Large pretrained embedding files / archives (download separately)
+data/
+*.zip
+*.rar
+glove.6B*
+glove.twitter.27B*
+*.bin
+*.vec
+*.vec.gz
+
+# Python caches
+__pycache__/
+*.py[cod]
