@@ -23,6 +23,7 @@
   - [Structure for Each Code File](#structure-for-each-code-file)
 - [🚀 Quick Start](#-quick-start)
 - [🧩 Code Modules](#-code-modules)
+- [📓 Assignment Notebooks](#-assignment-notebooks)
 - [🧠 Key Concepts](#-key-concepts)
 - [🛠 Troubleshooting](#-troubleshooting)
 - [📄 Data Sources & License](#-data-sources--license)
@@ -57,6 +58,10 @@ Everything is implemented in clean, dependency-light **Python + NumPy**, with se
 │   └── explore_fasttext_my.md      # 📘 Dedicated README for explore_fasttext_my.py
 ├── explore_glove.py                # 🐍 English GloVe 50d explorer
 ├── explore_fasttext_my.py          # 🐍 Myanmar FastText explorer
+├── "Assignment II Dec 12.ipynb"    # 📓 Myanmar FastText + cosine notebook
+├── "assignment II.ipynb"           # 📓 pyidaungsu syllable/word segmentation
+├── "assignment II re.ipynb"        # 📓 Stanza + pyidaungsu tokenization comparison
+├── "assignment 1.ipynb"            # 📓 Myanmar Unicode regex text cleaning
 └── data/                           # Local, untracked model files
     └── glove/
         ├── glove.6B.zip            # Downloaded archive (not in Git)
@@ -178,6 +183,21 @@ python explore_fasttext_my.py --model-path path\to\cc.my.300.vec.gz --preview 10
 ```
 
 </details>
+
+---
+
+## 📓 Assignment Notebooks
+
+The repository also includes four Jupyter notebooks from the course assignments (Python 3 kernel), kept alongside the main scripts as reproducible experiments:
+
+| Notebook | What it does |
+| --- | --- |
+| [`Assignment II Dec 12.ipynb`](Assignment%20II%20Dec%2012.ipynb) | Installs `fasttext`, `huggingface_hub`, `numpy`; downloads `facebook/fasttext-my-vectors` (`model.bin`), prints dimension / vocabulary size, inspects 5 Myanmar words (`ကျောင်း`, `ဆရာ`, `စာအုပ်`, `မြန်မာ`, `ကွန်ပျူတာ`), and computes cosine similarity between `ကျောင်းသား` and `ကျောင်းသူ` with a zero-norm-safe function. |
+| [`assignment II.ipynb`](assignment%20II.ipynb) | Uses `pyidaungsu` to perform **syllable** and **word** segmentation on a Myanmar health-ministry paragraph. |
+| [`assignment II re.ipynb`](assignment%20II%20re.ipynb) | Downloads Stanza's Burmese (`my`) tokenizer, then compares **Stanza tokens**, **pyidaungsu syllable segmentation**, and **pyidaungsu word segmentation** on the same paragraph. |
+| [`assignment 1.ipynb`](assignment%201.ipynb) | Uses Python `re` to clean a mixed Myanmar/ASCII paragraph by keeping only Myanmar Unicode ranges (`\u1000-\u109F`, `\uAA60-\uAA7F`, `\uA9E0-\uA9FF`) and whitespace (removes emails, URLs, passwords, etc.). |
+
+> These notebooks are exploratory versions of the same NLP/Unicode themes covered by the polished scripts — [`explore_fasttext_my.py`](explore_fasttext_my.py) is the reusable, CLI-ready version of the FastText notebook.
 
 ---
 
