@@ -1,18 +1,46 @@
-# GloVe & Myanmar FastText Embedding Explorer
+<h1 align="center">
+  <img src="assets/heading.svg" alt="GloVe &amp; Myanmar FastText Embedding Explorer" width="100%">
+</h1>
 
-A compact, hands-on project for exploring **pretrained word embeddings** — Stanford's English **GloVe 50d** vectors and **Facebook's Myanmar (Burmese) FastText** vectors — using Python and NumPy.
+<p align="center">
+  <strong>A modern, hands-on exploration of pretrained word embeddings — English GloVe 50d &amp; Myanmar FastText</strong>
+</p>
 
-It was built as part of an NLP assignment on pretrained word vectors, with practical attention to **Unicode / Myanmar script handling**, **out-of-vocabulary (OOV)** behavior, and **cosine similarity**.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&amp;logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/NumPy-2.x-4B8BBE?logo=numpy&amp;logoColor=white" alt="NumPy">
+  <img src="https://img.shields.io/badge/GloVe-50d-4F46E5" alt="GloVe 50d">
+  <img src="https://img.shields.io/badge/FastText-Myanmar-059669" alt="FastText Myanmar">
+  <img src="https://img.shields.io/badge/License-CC0%20%2B%20MIT-64748B" alt="License">
+</p>
 
 ---
 
-## ✨ What's Inside
+## 📑 Table of Contents
 
-| File | Description |
-| --- | --- |
-| `explore_glove.py` | Loads `glove.6B.50d.txt` into a `dict[str, np.ndarray]` (`float32`, shape `(50,)`), validates token counts, prints counts/norms/vectors for `cat`, `king`, `school`, and shows a few cosine similarities. |
-| `explore_fasttext_my.py` | Loads a Myanmar FastText model (`.bin` via `fasttext`, or `.vec`/`.vec.gz` via a NumPy-only reader, or downloads from Hugging Face), prints dimension/vocab size, inspects 5 Burmese words, and computes cosine similarity between `ကျောင်းသား` and `ကျောင်းသူ`. Includes UTF-8 / NFC / Zawgyi / OOV notes. |
-| `.gitignore` | Keeps large embedding files and archives out of Git. |
+- [✨ Overview](#-overview)
+- [📁 Project Structure](#-project-structure)
+  - [Structure for Each Code File](#structure-for-each-code-file)
+- [🚀 Quick Start](#-quick-start)
+- [🧩 Code Modules](#-code-modules)
+- [🧠 Key Concepts](#-key-concepts)
+- [🛠 Troubleshooting](#-troubleshooting)
+- [📄 Data Sources & License](#-data-sources--license)
+
+---
+
+## ✨ Overview
+
+This project explores **pretrained word vectors** in two languages and two formats:
+
+| Language | Model | Format | Key Idea |
+| --- | --- | --- | --- |
+| English | Stanford **GloVe 50d** (400,001 vectors) | Plain `.txt` word → vector table | Fixed 50-dimensional vectors; strict line validation, norms, cosine sanity checks |
+| Myanmar (Burmese) | Facebook **FastText Myanmar** | `.bin` (subword-aware) or `.vec` | Character n-gram subwords for OOV words, plus UTF-8 / NFC / Zawgyi handling |
+
+Everything is implemented in clean, dependency-light **Python + NumPy**, with separate deep-dive documentation for each code file.
+
+> 💡 **Tip:** The heading above is an animated SVG banner (`assets/heading.svg`) — gradient-shifting title, floating motion, shimmer underline, and a blinking terminal cursor.
 
 ---
 
@@ -20,41 +48,69 @@ It was built as part of an NLP assignment on pretrained word vectors, with pract
 
 ```text
 .
-├── explore_glove.py          # English GloVe 50d explorer (NumPy)
-├── explore_fasttext_my.py    # Myanmar FastText explorer (NumPy + fasttext)
-├── .gitignore
-├── README.md
-└── data/
+├── README.md                       # 👈 You are here (modern design, animated heading)
+├── .gitignore                      # Ignores large embedding files & archives
+├── assets/
+│   └── heading.svg                 # ✨ Animated SVG heading banner
+├── docs/
+│   ├── explore_glove.md            # 📘 Dedicated README for explore_glove.py
+│   └── explore_fasttext_my.md      # 📘 Dedicated README for explore_fasttext_my.py
+├── explore_glove.py                # 🐍 English GloVe 50d explorer
+├── explore_fasttext_my.py          # 🐍 Myanmar FastText explorer
+└── data/                           # Local, untracked model files
     └── glove/
-        ├── glove.6B.zip          # downloaded archive (not tracked)
-        └── glove.6B.50d.txt      # extracted 50d vectors (not tracked)
+        ├── glove.6B.zip            # Downloaded archive (not in Git)
+        └── glove.6B.50d.txt        # Extracted 50d vectors (not in Git)
 ```
 
-Large model/vector files are **not committed** to the repository — download them locally using the steps below.
+### Structure for Each Code File
+
+#### 1. [`explore_glove.py`](explore_glove.py) → [`docs/explore_glove.md`](docs/explore_glove.md)
+
+```text
+explore_glove.py
+├── GLOVE_PATH / EXPECTED_DIM = 50       # Default data path & vector dimension
+├── load_glove(path, dim=50)             # Reads .txt → dict[str, np.ndarray] float32
+│   ├── token-count check (== 51)        # Skips malformed lines
+│   └── np.asarray(..., dtype=np.float32)
+├── describe_vector(word, embeddings)    # Shape, L2 norm, full 50-d vector (4 dp)
+│   └── OOV guard (graceful message)
+└── main()                               # Total count + cat / king / school + cosine pairs
+```
+
+#### 2. [`explore_fasttext_my.py`](explore_fasttext_my.py) → [`docs/explore_fasttext_my.md`](docs/explore_fasttext_my.md)
+
+```text
+explore_fasttext_my.py
+├── normalize_my(text, use_myanmartools) # UTF-8 text, NFC, optional Zawgyi → Unicode
+├── l2_norm(vec)                         # np.linalg.norm
+├── cosine_similarity(a, b)              # Safe zero-norm handling (returns 0.0)
+├── format_vector(vec, decimals, preview)# 4-dp preview or full vector
+├── FastTextVecModel                     # NumPy .vec/.vec.gz reader (no subwords)
+├── FastTextBinModel                     # fasttext .bin wrapper (subword/OOV support)
+├── load_model(...)                      # Local path OR huggingface_hub download
+├── print_notes()                        # UTF-8 / NFC / Zawgyi / OOV guidance
+├── describe_word(model, word, ...)      # Shape, L2 norm, vector, vocab status
+└── main()                               # CLI, model info, 5 words, required cosine pair
+```
 
 ---
 
 ## 🚀 Quick Start
 
-### 1. Requirements
-
-- Python 3.10+
-- `numpy` (required for both scripts)
-- `huggingface_hub` (required for automatic Hugging Face download)
-- `fasttext` (required for `.bin` models with subword/OOV support)
-- Optional: `myanmartools` + `pyicu` (Zawgyi detection/conversion)
+### 1. Install dependencies
 
 ```powershell
 pip install numpy huggingface_hub fasttext
-# optional, for Zawgyi auto-detection:
+# optional, for Zawgyi auto-detection / conversion:
 pip install myanmartools pyicu
 ```
 
-> **Note:** `fasttext` sometimes needs a C++ build toolchain on Windows. If installation is problematic, you can still run `explore_fasttext_my.py` against a `.vec` / `.vec.gz` text file with just NumPy.
+> **Windows note:** `fasttext` may require a C++ build toolchain. If installation fails, you can still run the Myanmar script against a `.vec` / `.vec.gz` file with **NumPy only**.
 
-### 2. Download GloVe 50d
+### 2. Download GloVe 50d (Public Domain / CC0)
 
-GloVe vectors are released under the **Public Domain Dedication and License** (Stanford NLP).
+**Linux / macOS (Bash):**
 
 ```bash
 mkdir -p data/glove
@@ -62,9 +118,7 @@ curl -L -o data/glove/glove.6B.zip https://nlp.stanford.edu/data/glove.6B.zip
 unzip -j data/glove/glove.6B.zip glove.6B.50d.txt -d data/glove/
 ```
 
-If Stanford's direct download is slow or times out, download `glove.6B.zip` from the [stanfordnlp/glove Hugging Face mirror](https://huggingface.co/stanfordnlp/glove/resolve/main/glove.6B.zip) and extract `glove.6B.50d.txt` into `data/glove/`.
-
-On Windows (PowerShell), the equivalent is:
+**Windows (PowerShell, using the Hugging Face mirror if Stanford is slow):**
 
 ```powershell
 New-Item -ItemType Directory -Force -Path data\glove | Out-Null
@@ -72,134 +126,100 @@ curl.exe -L -o data\glove\glove.6B.zip https://huggingface.co/stanfordnlp/glove/
 tar -xf data\glove\glove.6B.zip -C data\glove glove.6B.50d.txt
 ```
 
-### 3. Run the GloVe explorer
+### 3. Run both explorers
 
 ```powershell
 python explore_glove.py
+python explore_fasttext_my.py --hf-repo facebook/fasttext-my-vectors --hf-filename model.bin
 ```
 
-Expected output includes:
+Expected GloVe output (excerpt):
 
 ```text
 Loading GloVe embeddings from: data\glove\glove.6B.50d.txt
-Total loaded word vectors: 400000
+Total loaded word vectors: 400001
 
 Word: 'cat'
   Shape: (50,)
   L2 norm: 4.407863
   Vector (rounded to 4 dp): [ 0.4528, -0.5011, ... ]
-...
 ```
 
-### 4. Run the Myanmar FastText explorer
+---
 
-**Option A — download from Hugging Face** (`facebook/fasttext-my-vectors`, file `model.bin`):
+## 🧩 Code Modules
+
+<details open>
+<summary><strong>🐍 <a href="explore_glove.py">explore_glove.py</a> — English GloVe 50d</strong> · <a href="docs/explore_glove.md">Full README →</a></summary>
+
+- Loads `data/glove/glove.6B.50d.txt` into `dict[str, np.ndarray]` (`float32`, shape `(50,)`).
+- Skips any line whose token count is not `51` (word + 50 floats).
+- Prints total loaded vectors, then shape, L2 norm, and full 50-d vector (4 dp) for `cat`, `king`, `school`; OOV words handled gracefully.
+- Bonus cosine similarity sanity checks (`king`/`queen`, `cat`/`dog`, `cat`/`school`).
+
+```powershell
+python explore_glove.py [path/to/glove.6B.50d.txt]
+```
+
+</details>
+
+<details open>
+<summary><strong>🐍 <a href="explore_fasttext_my.py">explore_fasttext_my.py</a> — Myanmar FastText</strong> · <a href="docs/explore_fasttext_my.md">Full README →</a></summary>
+
+- Loads a Myanmar FastText model from a local **`.bin`** (`fasttext`), local **`.vec`/`.vec.gz`** (NumPy), or **Hugging Face** (`facebook/fasttext-my-vectors`, `model.bin`).
+- Prints embedding dimension / vector shape `(dim,)` and vocabulary size.
+- Inspects 5 Myanmar Unicode words: `မြန်မာ`, `ဘာသာ`, `စာ`, `ကျောင်း`, `ကွန်ပျူတာ` — shape, L2 norm, 4-dp vector (preview or full).
+- Cosine similarity between **`ကျောင်းသား`** and **`ကျောင်းသူ`**, with safe zero-norm handling.
 
 ```powershell
 python explore_fasttext_my.py --hf-repo facebook/fasttext-my-vectors --hf-filename model.bin
+python explore_fasttext_my.py --model-path path\to\cc.my.300.bin --full-vector
+python explore_fasttext_my.py --model-path path\to\cc.my.300.vec.gz --preview 10 --normalize-myanmar
 ```
 
-**Option B — local `.bin` model** (recommended; supports subword vectors for OOV words):
-
-```powershell
-python explore_fasttext_my.py --model-path path\to\cc.my.300.bin
-```
-
-**Option C — local `.vec` / `.vec.gz` text vectors:**
-
-```powershell
-python explore_fasttext_my.py --model-path path\to\cc.my.300.vec.gz
-```
-
-Useful flags:
-
-```powershell
-python explore_fasttext_my.py --model-path path\to\model.bin --full-vector
-python explore_fasttext_my.py --model-path path\to\model.bin --preview 10 --normalize-myanmar
-```
+</details>
 
 ---
 
-## 🔍 How It Works
+## 🧠 Key Concepts
 
-### GloVe (`explore_glove.py`)
+### UTF-8, NFC Normalization & Zawgyi
 
-- Reads `data/glove/glove.6B.50d.txt` line by line.
-- Each valid line has exactly **51 tokens**: `word` + 50 floats. Malformed lines are skipped.
-- Vectors are stored as `np.float32` arrays of shape `(50,)` in a Python dictionary keyed by lowercase words (`glove.6B` is uncased).
-- Prints the total number of loaded vectors, then for `cat`, `king`, and `school` prints:
-  - vector shape,
-  - L2 norm (`np.linalg.norm`),
-  - the full 50-d vector rounded to 4 decimal places.
-- Handles OOV words gracefully (prints an OOV message rather than crashing).
-- Bonus: shows cosine similarity between sample word pairs as a sanity check.
-
-### Myanmar FastText (`explore_fasttext_my.py`)
-
-- Loads a pretrained Myanmar model from:
-  - a local `.bin` file using the `fasttext` Python package,
-  - a local `.vec` / `.vec.gz` using a NumPy-only reader (UTF-8 BOM-tolerant),
-  - or Hugging Face Hub via `huggingface_hub.hf_hub_download`.
-- Reports the embedding dimension / vector shape `(dim,)`, vocabulary size, and model format.
-- Inspects 5 Myanmar Unicode words: `မြန်မာ`, `ဘာသာ`, `စာ`, `ကျောင်း`, `ကွန်ပျူတာ` — printing shape, L2 norm, and vector values rounded to 4 dp (preview or full vector).
-- Implements a safe cosine similarity function:
-
-  ```python
-  def cosine_similarity(a, b):
-      na, nb = np.linalg.norm(a), np.linalg.norm(b)
-      if na == 0.0 or nb == 0.0:
-          return 0.0
-      return float(np.dot(a, b) / (na * nb))
-  ```
-
-- Computes cosine similarity between **`ကျောင်းသား`** ("student", male) and **`ကျောင်းသူ`** ("student", female), and reports whether each word is in the trained vocabulary.
-
----
-
-## 🧠 Key Concepts & Gotchas
-
-### UTF-8 and Myanmar Unicode Normalization
-
-- Always handle Myanmar text as **UTF-8** (e.g. `encoding="utf-8"` in Python) and save source files as UTF-8.
-- Myanmar script includes combining marks and multiple codepoint sequences that can look identical. Apply **Unicode NFC normalization** (`unicodedata.normalize("NFC", text)`) before lookup so equivalent strings map to the same key.
-- Myanmar has no upper/lower case, so casefolding is not relevant (unlike GloVe's uncased English vocabulary).
-
-### Zawgyi vs Unicode
-
-- **Zawgyi** is a legacy, non-Unicode encoding for Burmese that reuses code points in incompatible ways. The same visual word can be different characters/bytes in Zawgyi and Unicode.
-- Looking up Zawgyi text in a Unicode-trained model causes **false OOVs or wrong vectors**.
-- If inputs may be Zawgyi, detect and convert **Zawgyi → Unicode** before normalization/lookup (e.g. `myanmartools` + ICU/pyicu transliterator). Pass `--normalize-myanmar` to enable optional detection when those packages are installed.
-
-### Out-of-Vocabulary (OOV) and Subword Behavior
-
-| Model format | OOV handling |
+| Topic | Why it matters |
 | --- | --- |
-| FastText `.bin` | Supports **character n-gram subwords**, so even unseen words get a composed vector — very useful for Myanmar's morphology and spelling variation. The scripts still report exact in-vocab status. |
-| FastText `.vec` / `.vec.gz` | Plain word → vector table with **no subword synthesis**. OOV words are reported as missing and represented as a zero vector by the loader. |
-| GloVe `.txt` | Plain word → vector table. OOV words are reported gracefully as not found. |
+| **UTF-8** | Always read/write Myanmar text as UTF-8 (`encoding="utf-8"`); avoid legacy code pages and byte-level handling. |
+| **Unicode NFC** | Myanmar uses combining marks; NFC (`unicodedata.normalize("NFC", s)`) collapses equivalent sequences to the same vocabulary key. No casefolding needed (Myanmar has no case). |
+| **Zawgyi vs Unicode** | Zawgyi is a legacy non-Unicode Burmese encoding reusing code points incompatibly. Zawgyi input against a Unicode-trained model gives false OOVs/wrong vectors. Detect and convert **Zawgyi → Unicode** before lookup (`myanmartools` + ICU/pyicu; `--normalize-myanmar` enables optional detection). |
+
+### OOV & Subword Behavior
+
+| Format | OOV behavior |
+| --- | --- |
+| FastText **`.bin`** | Character n-gram **subwords** synthesize vectors for unseen words — great for Myanmar morphology/spelling variation. Exact in-vocab status is still reported. |
+| FastText **`.vec`** | Plain word → vector table; **no subwords**. OOV words are marked missing and returned as a zero vector by the loader. |
+| GloVe **`.txt`** | Plain table; OOV words are reported gracefully as *not found*. |
 
 ---
 
 ## 🛠 Troubleshooting
 
-| Issue | Fix |
+| Symptom | Fix |
 | --- | --- |
-| `Error: embeddings file not found: data\glove\glove.6B.50d.txt` | Download GloVe 50d into `data/glove/` (see Quick Start). |
+| `embeddings file not found: data\glove\glove.6B.50d.txt` | Download & extract GloVe 50d into `data/glove/` (see Quick Start). |
 | `No module named 'fasttext'` | `pip install fasttext`, or use a `.vec` file (NumPy-only). |
-| `No module named 'huggingface_hub'` | `pip install huggingface_hub`, or pass `--model-path` for a local model. |
-| `pip install fasttext` fails on Windows | Install a C++ compiler / use a prebuilt wheel (e.g. `fasttext-wheel`) or use a `.vec` file. |
-| Myanmar words show as OOV | Check UTF-8 decoding, NFC normalization, and whether the text is Zawgyi-encoded. For `.bin` models, subwords should still provide a vector. |
-| Cosine similarity is `0.000000` | One of the vectors has zero norm (common for OOV in `.vec` models); cosine is undefined for zero vectors and the function returns `0.0` safely. |
+| `fasttext` build fails on Windows | Install C++ build tools / use a prebuilt wheel, or use a `.vec` file. |
+| Myanmar words reported OOV | Verify UTF-8, NFC normalization, and Zawgyi vs Unicode encoding. |
+| Cosine similarity = `0.000000` | A vector has zero norm (typical for OOV in `.vec`); cosine is undefined and safely returns `0.0`. |
 
 ---
 
 ## 📄 Data Sources & License
 
-- **GloVe**: Stanford NLP — [GloVe: Global Vectors for Word Representation](https://nlp.stanford.edu/projects/glove/). Public Domain Dedication and License (CC0 1.0).
-- **Myanmar FastText**: [facebook/fasttext-my-vectors](https://huggingface.co/facebook/fasttext-my-vectors) on Hugging Face (FastText / Facebook AI Research).
+- **[Stanford GloVe](https://nlp.stanford.edu/projects/glove/)** — *Global Vectors for Word Representation*; released under the **Public Domain Dedication and License (CC0 1.0)**. Mirror: [stanfordnlp/glove on Hugging Face](https://huggingface.co/stanfordnlp/glove).
+- **[facebook/fasttext-my-vectors](https://huggingface.co/facebook/fasttext-my-vectors)** — Myanmar FastText embeddings from Facebook AI Research.
 
 ---
 
-## ✅ Summary
-
-This project demonstrates how to load, inspect, and compare pretrained word embeddings across two very different languages and formats — English GloVe (fixed 50-d word table) and Burmese FastText (subword-aware vectors with Unicode/Zawgyi considerations) — using clean, dependency-light Python + NumPy code.
+<div align="center">
+  <sub>Built with Python &amp; NumPy · Animated heading: <code>assets/heading.svg</code> · Per-code docs: <a href="docs/explore_glove.md">GloVe</a> · <a href="docs/explore_fasttext_my.md">Myanmar FastText</a></sub>
+</div>
